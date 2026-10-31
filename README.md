@@ -4,8 +4,8 @@
 
 DHA'N helps travelers find places, share their experiences, build travel lists and plan trips, all in one place.
 
-> Course project: Application Programming
-> Author: Mohammed Al Ahmari
+**Course project:** Application Programming  
+**Author:** Mohammed Al Ahmari
 
 ---
 
