@@ -1403,7 +1403,7 @@ class AppState extends ChangeNotifier {
   // Founder profile
   String displayName = 'Mohammed Al Ahmari';
   String handle = 'mohammed';
-  String bio = "Founder of DHA'N. Building the world's travel community, one place at a time.";
+  String bio = 'Traveler. Always planning the next trip ✈️';
   static const int followers = 48200;
   static const int followingBase = 209;
   final Set<String> favorites = {'kinkaku', 'hagia', 'jiro'};
@@ -4252,7 +4252,7 @@ class Auth extends ChangeNotifier {
         salt: '',
         hash: '',
         name: 'Mohammed Al Ahmari',
-        bio: "Founder of DHA'N. Building the world's travel community, one place at a time.",
+        bio: 'Traveler. Always planning the next trip ✈️',
       );
 
   bool get isDemo => current?.email == _demoEmail;
@@ -4368,7 +4368,7 @@ class _WelcomePageState extends State<WelcomePage> {
   // famous places that slowly cross-fade behind the welcome
   static const _scenes = [
     'madain', 'oia_sunset_santorini', 'hagia', 'kinkaku', 'blue_medina_chefchaouen',
-    'hot_air_balloon_at_goreme_cappadocia', 'petra', 'taj_mahal_agra',
+    'hot_air_balloon_at_goreme_cappadocia', 'petra', 'tajmahal',
   ];
   int i = 0;
   Timer? timer;
@@ -8226,12 +8226,16 @@ class _TripBuilderPageState extends State<TripBuilderPage> {
   Widget label(String text, {String? hint}) => Padding(
         padding: const EdgeInsets.only(top: 24, bottom: 10),
         child: Row(children: [
-          Text(text,
-              style: TextStyle(
-                  color: context.c.muted,
-                  fontSize: 12,
-                  letterSpacing: 1.5,
-                  fontWeight: FontWeight.w800)),
+          Flexible(
+            child: Text(text,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                    color: context.c.muted,
+                    fontSize: 12,
+                    letterSpacing: 1.5,
+                    fontWeight: FontWeight.w800)),
+          ),
           if (hint != null) ...[
             const SizedBox(width: 8),
             Flexible(
@@ -8568,7 +8572,7 @@ void showLanguagePicker(BuildContext context) {
             child: Text(tr('Language'), style: ctx.h(22)),
           ),
         ),
-        for (final (code, flag, label) in const [('en', '🇬🇧', 'English'), ('ar', '🇸🇦', 'العربية')])
+        for (final (code, flag, label) in const [('en', '🇺🇸', 'English'), ('ar', '🇸🇦', 'العربية')])
           ListTile(
             leading: Text(flag, style: const TextStyle(fontSize: 26)),
             title: Text(label, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
@@ -8730,7 +8734,7 @@ const morePlaces = <Place>[
   Place(id: 'karnak_temple_luxor', name: 'Karnak Temple', city: 'Luxor', country: 'Egypt', cat: Cat.historical, img: 'Karnak', rating: 4.8, reviews: 11900, blurb: 'A forest of colossal columns. The sound-and-light show is worth it.', tags: ['Temple', 'Columns', 'Night show']),
   Place(id: 'old_cataract_hotel_aswan', name: 'Old Cataract Hotel', city: 'Aswan', country: 'Egypt', cat: Cat.stay, img: 'Old_Cataract_Hotel', rating: 4.7, reviews: 1900, blurb: 'A colonial hotel with Nile views, where Agatha Christie wrote.', price: '\$\$\$\$', tags: ['Nile view', 'Historic', 'Colonial']),
   Place(id: 'acropolis_of_athens_athens', name: 'Acropolis of Athens', city: 'Athens', country: 'Greece', cat: Cat.historical, img: 'Acropolis_of_Athens', rating: 4.8, reviews: 26700, blurb: 'The Parthenon at sunrise, before heat and crowds.', tags: ['UNESCO', 'Parthenon', 'Sunrise']),
-  Place(id: 'plaka_athens', name: 'Plaka', city: 'Athens', country: 'Greece', cat: Cat.gem, img: 'Plaka', rating: 4.5, reviews: 8700, blurb: 'Whitewashed lanes under the Acropolis, full of tavernas.', tags: ['Old town', 'Cafés', 'Walks']),
+  Place(id: 'plaka_athens', name: 'Plaka', city: 'Athens', country: 'Greece', cat: Cat.gem, img: 'Plaka', rating: 4.5, reviews: 8700, blurb: 'Whitewashed lanes under the Acropolis, full of little cafés and family restaurants.', tags: ['Old town', 'Cafés', 'Walks']),
   Place(id: 'oia_sunset_santorini', name: 'Oia Sunset', city: 'Santorini', country: 'Greece', cat: Cat.attraction, img: 'Oia,_Greece', rating: 4.8, reviews: 18200, blurb: 'Arrive early. The sunset crowd forms about 90 minutes ahead.', tags: ['Sunset', 'Views', 'Blue domes']),
   Place(id: 'canaves_oia_santorini', name: 'Canaves Oia', city: 'Santorini', country: 'Greece', cat: Cat.stay, img: 'Oia,_Greece', rating: 4.8, reviews: 1700, blurb: 'Cliffside suites with private plunge pools facing the caldera.', price: '\$\$\$\$', tags: ['Caldera', 'Cave', 'Views']),
   Place(id: 'sagrada_familia_barcelona', name: 'Sagrada Família', city: 'Barcelona', country: 'Spain', cat: Cat.historical, img: 'Sagrada_Família', rating: 4.8, reviews: 31000, blurb: 'Gaudí\'s unfinished masterpiece. Morning light through the stained glass is unreal.', tags: ['Gaudí', 'Basilica', 'Book ahead']),
@@ -8941,7 +8945,7 @@ const morePlaces = <Place>[
   Place(id: 'mercado_de_surquillo_lima', name: 'Mercado de Surquillo', city: 'Lima', country: 'Peru', cat: Cat.restaurant, img: 'Ceviche', rating: 4.4, reviews: 2100, blurb: 'Fresh ceviche and Peruvian produce.', price: '\$', tags: ['Market', 'Ceviche', 'Local']),
   Place(id: 'foodhallen_amsterdam', name: 'Foodhallen', city: 'Amsterdam', country: 'Netherlands', cat: Cat.restaurant, img: 'Amsterdam', rating: 4.4, reviews: 7200, blurb: 'A food hall in a former tram depot.', price: '\$\$', tags: ['Food hall', 'Street food', 'Oud-West']),
   Place(id: 'sydney_fish_market_sydney', name: 'Sydney Fish Market', city: 'Sydney', country: 'Australia', cat: Cat.restaurant, img: 'Sydney_Fish_Market', rating: 4.4, reviews: 8400, blurb: 'Fresh oysters and prawns by the bay.', price: '\$\$', tags: ['Seafood', 'Market', 'Harbour']),
-  Place(id: 'st_lawrence_market_toronto', name: 'St. Lawrence Market', city: 'Toronto', country: 'Canada', cat: Cat.restaurant, img: 'St._Lawrence_Market', rating: 4.6, reviews: 9200, blurb: 'A historic market and Toronto\'s best weekend breakfast.', price: '\$\$', tags: ['Market', 'Peameal bacon', 'Historic']),
+  Place(id: 'st_lawrence_market_toronto', name: 'St. Lawrence Market', city: 'Toronto', country: 'Canada', cat: Cat.restaurant, img: 'St._Lawrence_Market', rating: 4.6, reviews: 9200, blurb: 'A historic market and Toronto\'s best weekend breakfast.', price: '\$\$', tags: ['Market', 'Breakfast', 'Historic']),
   Place(id: 'biesmiellah_cape_town', name: 'Biesmiellah', city: 'Cape Town', country: 'South Africa', cat: Cat.restaurant, img: 'Bobotie', rating: 4.6, reviews: 1900, blurb: 'A Bo-Kaap restaurant serving Cape Malay curries.', price: '\$\$', halal: true, tags: ['Halal', 'Cape Malay', 'Bo-Kaap']),
 ];
 
@@ -9904,7 +9908,7 @@ const worldPlaces = <Place>[
   Place(id: 'yanaka_tokyo', name: 'Yanaka', city: 'Tokyo', country: 'Japan', cat: Cat.gem, img: 'Yanaka,_Tokyo', rating: 4.6, reviews: 3200, blurb: 'A quiet old-Tokyo neighbourhood that survived the war.', tags: ['Old Tokyo', 'Temples', 'Cats']),
   Place(id: 'odaiba_tokyo', name: 'Odaiba', city: 'Tokyo', country: 'Japan', cat: Cat.attraction, img: 'Odaiba', rating: 4.5, reviews: 9800, blurb: 'A waterfront island of museums, malls and the giant Gundam.', tags: ['Family', 'Gundam', 'Waterfront']),
   Place(id: 'ghibli_museum_mitaka', name: 'Ghibli Museum', city: 'Mitaka', country: 'Japan', cat: Cat.attraction, img: 'Ghibli_Museum', rating: 4.7, reviews: 8100, blurb: 'Miyazaki\'s whimsical museum. Tickets sell out monthly.', price: '\$\$', tags: ['Studio Ghibli', 'Family', 'Book ahead']),
-  Place(id: 'fushimi_momoyama_kyoto', name: 'Fushimi Momoyama', city: 'Kyoto', country: 'Japan', cat: Cat.attraction, img: 'Fushimi-ku,_Kyoto', rating: 4.4, reviews: 1500, blurb: 'A canal district of old wooden storehouses.', tags: ['Sake district', 'Canals', 'Walks']),
+  Place(id: 'fushimi_momoyama_kyoto', name: 'Fushimi Momoyama', city: 'Kyoto', country: 'Japan', cat: Cat.attraction, img: 'Fushimi-ku,_Kyoto', rating: 4.4, reviews: 1500, blurb: 'A canal district of old wooden storehouses.', tags: ['Storehouses', 'Canals', 'Walks']),
   Place(id: 'ginkaku_ji_kyoto', name: 'Ginkaku-ji', city: 'Kyoto', country: 'Japan', cat: Cat.historical, img: 'Ginkaku-ji', rating: 4.6, reviews: 8800, blurb: 'The Silver Pavilion and its raked sand garden.', price: '\$', tags: ['Silver Pavilion', 'Garden', 'Zen']),
   Place(id: 'ryoan_ji_kyoto', name: 'Ryoan-ji', city: 'Kyoto', country: 'Japan', cat: Cat.historical, img: 'Ryōan-ji', rating: 4.5, reviews: 7300, blurb: 'Japan\'s most famous Zen rock garden.', price: '\$', tags: ['Zen garden', 'UNESCO', 'Rocks']),
   Place(id: 'kibune_kyoto', name: 'Kibune', city: 'Kyoto', country: 'Japan', cat: Cat.gem, img: 'Kifune_Shrine', rating: 4.6, reviews: 2100, blurb: 'A mountain village where summer meals are served over the river.', tags: ['Mountain village', 'River dining', 'Shrine']),
@@ -10275,7 +10279,7 @@ const worldCities = <City>[
   City('Penang', 'Malaysia', 'George_Town,_Penang', 'Street art, heritage shophouses and Malaysia\'s food capital.'),
   City('Yogyakarta', 'Indonesia', 'Yogyakarta', 'Java\'s cultural capital, between Borobudur and Prambanan.'),
   City('Ho Chi Minh City', 'Vietnam', 'Ho_Chi_Minh_City', 'Motorbikes, rooftop views and the best street food in Vietnam.'),
-  City('Hội An', 'Vietnam', 'Hội_An', 'Lantern-lit old town and tailor shops on the river.'),
+  City('Hội An', 'Vietnam', 'Hội_An_Ancient_Town','Lantern-lit old town and tailor shops on the river.'),
   City('Xi\'an', 'China', 'Xi\'an', 'The start of the Silk Road, with terracotta warriors and Hui street food.'),
   City('Guilin', 'China', 'Guilin', 'Karst peaks and river cruises straight out of a painting.'),
   City('Busan', 'South Korea', 'Busan', 'Beaches, seafood markets and hillside villages by the sea.'),
